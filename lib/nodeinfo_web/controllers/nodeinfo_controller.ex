@@ -13,10 +13,21 @@ defmodule NodeinfoWeb.NodeinfoController do
           rel: "http://nodeinfo.diaspora.software/ns/schema/2.1",
           href: Adapter.base_url() <> "/.well-known/nodeinfo/2.1"
         }
-      ]
+      ] ++ application_actor_link()
     }
 
     json(conn, response)
+  end
+
+  # FEP-2677: the actor that signs for the instance, so a server reading this learns it without asking anything else
+  defp application_actor_link do
+    case Adapter.application_actor_uri() do
+      uri when is_binary(uri) ->
+        [%{rel: "https://www.w3.org/ns/activitystreams#Application", href: uri}]
+
+      _ ->
+        []
+    end
   end
 
   def raw_nodeinfo(data) do
