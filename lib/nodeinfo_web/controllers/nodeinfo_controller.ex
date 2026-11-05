@@ -4,16 +4,17 @@ defmodule NodeinfoWeb.NodeinfoController do
 
   def schemas(conn, _params) do
     response = %{
-      links: [
-        %{
-          rel: "http://nodeinfo.diaspora.software/ns/schema/2.0",
-          href: Adapter.base_url() <> "/.well-known/nodeinfo/2.0"
-        },
-        %{
-          rel: "http://nodeinfo.diaspora.software/ns/schema/2.1",
-          href: Adapter.base_url() <> "/.well-known/nodeinfo/2.1"
-        }
-      ] ++ application_actor_link()
+      links:
+        [
+          %{
+            rel: "http://nodeinfo.diaspora.software/ns/schema/2.0",
+            href: Adapter.base_url() <> "/.well-known/nodeinfo/2.0"
+          },
+          %{
+            rel: "http://nodeinfo.diaspora.software/ns/schema/2.1",
+            href: Adapter.base_url() <> "/.well-known/nodeinfo/2.1"
+          }
+        ] ++ application_actor_link()
     }
 
     json(conn, response)
