@@ -1,7 +1,9 @@
 defmodule NodeinfoWeb do
   def controller do
     quote do
-      use Phoenix.Controller, namespace: NodeinfoWeb
+      use Phoenix.Controller,
+        formats: [html: "View", json: "View"],
+        layouts: [html: NodeinfoWeb.LayoutView]
 
       import Plug.Conn
       alias NodeinfoWeb.Router.Helpers, as: Routes
